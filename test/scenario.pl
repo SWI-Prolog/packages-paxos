@@ -152,7 +152,7 @@ play(Steps, Options) :-
     message_queue_create(Q),
     setup_call_cleanup(
         listen(Q, node(Node, Term), thread_send_message(Q, node(Node,Term))),
-        play(Steps, _{queue:Q}, State, 0, Tick, Options),
+        play(Steps, #{queue:Q}, State, 0, Tick, Options),
         unlisten(Q)),
     played(State, Tick).
 play(Scenario, Options) :-
